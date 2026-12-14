@@ -1,5 +1,10 @@
 # Minimum Vertex Cover — exact MCQ kernel
 
+
+[![make.fun](https://make.fun/badge/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd.svg)](https://make.fun/c/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd)
+[![rank](https://make.fun/badge/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd/berkahmuse/makefun-vertex-cover-berkahmuse/rank.svg)](https://make.fun/c/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd)
+[![reward](https://make.fun/badge/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd/berkahmuse/makefun-vertex-cover-berkahmuse/reward.svg)](https://make.fun/c/u-bryanphan-minimum-vertex-cover-fast-exact-graph-b785c0fd)
+
 Reads a batch of graphs (up to 64 graphs, up to 40 vertices each) from
 the single file in `/input` (or `$MAKEFUN_INPUT_DIR`) and writes one
 line per graph to `/output` (or `$MAKEFUN_OUTPUT_DIR`): the size of a
