@@ -9,6 +9,10 @@ complement is a clique of G, so the colour count bounds any independent
 set inside the candidates), and a greedy clique seeds the lower bound.
 Vertices are branched on in reverse colour order, which prunes a whole
 suffix as soon as its colour bound cannot beat the incumbent.
+
+Complexity: worst case exponential in the component size k (exact
+NP-hard problem), but each node costs O(k) bitmask operations and the
+colour bound prunes hard in practice for k <= 40; memory is O(k).
 """
 import os
 import sys
@@ -22,8 +26,8 @@ def alpha_component(k, adj):
     adj[v] is the neighbour bitmask of v inside the component (k <= 40).
     Works on the complement graph, where the answer is a max clique.
     """
-    if k == 1:
-        return 1
+    if k <= 1:
+        return k  # empty component: 0; single vertex: independent set 1
     full = (1 << k) - 1
     cadj = [full & ~adj[v] & ~(1 << v) for v in range(k)]
 
@@ -49,7 +53,9 @@ def alpha_component(k, adj):
     best = c
     cand = full
     c = 0
-    for v in sorted(range(k), key=lambda x: cadj[x].bit_count(), reverse=True):
+    # Complement degrees computed once (k <= 40) instead of per sort key.
+    cdeg = [mask.bit_count() for mask in cadj]
+    for v in sorted(range(k), key=cdeg.__getitem__, reverse=True):
         if cand >> v & 1:
             c += 1
             cand &= cadj[v]
@@ -150,6 +156,11 @@ def main():
         name = os.listdir(in_dir)[0]
     with open(os.path.join(in_dir, name), "rb") as f:
         data = list(map(int, f.read().split()))
+    if not data:  # empty input file: no graphs, write an empty output
+        os.makedirs(out_dir, exist_ok=True)
+        out_name = name[:-3] + ".out" if name.endswith(".in") else name + ".out"
+        open(os.path.join(out_dir, out_name), "w").close()
+        return
     idx = 1
     answers = []
     for _ in range(data[0]):
